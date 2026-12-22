@@ -2,7 +2,7 @@
 
 Soy Analista Programador titulada en Duoc UC y Diseñadora Gráfica, con 8 años de experiencia laboral en diseño gráfico y un diplomado en Aplicaciones de Diseño y Desarrollo Web.
 
-En este portafolio reúno trabajos de mi trayectoria profesional en diseño y proyectos de desarrollo web en los que he participado. Mi objetivo es combinar ambas áreas para crear soluciones digitales funcionales, con una identidad visual coherente y una buena experiencia de usuario.
+En este portafolio presento una selección de trabajos representativos de mi trayectoria profesional en diseño gráfico y de los proyectos de desarrollo web en los que he participado. Mi objetivo es combinar ambas áreas para crear soluciones digitales funcionales, con una identidad visual coherente y una buena experiencia de usuario.
 
 **[Ver mi portafolio](https://paulina-zuniga.vercel.app/)** · [LinkedIn](https://www.linkedin.com/in/paulina-zuniga/) · [GitHub](https://github.com/pauzunigaa)
 
