@@ -168,3 +168,8 @@ h3{line-height:1.25}
 @media(max-width:640px){.language-toggle{min-width:34px;height:37px;font-size:12px}.architecture-flow{grid-template-columns:1fr;gap:24px}.architecture-arrow{left:50%;top:-21px;transform:translateX(-50%) rotate(90deg)}.architecture-node{padding:13px}.architecture{padding:16px}}
 @media(max-width:400px){.header-actions{gap:5px}.github-top{display:none}.header-cv{padding-inline:8px}.language-toggle{min-width:31px}.hero .hero-stack{margin-top:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.english-title-pair{white-space:nowrap}
+@media(min-width:901px){main[lang="en"] .hero h1{font-size:clamp(2.85rem,4.65vw,4.65rem)}}
+/* Keep the authentic before/after logo comparison together on small screens. */
+@media(max-width:640px){.logo-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.logo-gallery figure:nth-child(n+3){grid-column:1/-1}.logo-gallery figcaption{font-size:12px;line-height:1.45}}
