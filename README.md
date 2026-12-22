@@ -4,7 +4,7 @@ Soy Analista Programador titulada en Duoc UC y Diseñadora Gráfica, con 8 años
 
 En este portafolio presento una selección de trabajos representativos de mi trayectoria profesional en diseño gráfico y de los proyectos de desarrollo web en los que he participado. Mi objetivo es combinar ambas áreas para crear soluciones digitales funcionales, con una identidad visual coherente y una buena experiencia de usuario.
 
-**[Ver mi portafolio](https://paulina-zuniga.vercel.app/)** · [LinkedIn](https://www.linkedin.com/in/paulina-zuniga/) · [GitHub](https://github.com/pauzunigaa)
+**[Ver mi portafolio](https://paulina-zuniga.vercel.app/)** · [English version](https://paulina-zuniga.vercel.app/en/) · [LinkedIn](https://www.linkedin.com/in/paulina-zuniga/) · [GitHub](https://github.com/pauzunigaa)
 
 ![Vista previa de mi portafolio](public/recursos/portada-portafolio.jpg)
 
@@ -32,7 +32,7 @@ En este portafolio presento una selección de trabajos representativos de mi tra
 - **Lucide React:** iconografía de la interfaz.
 - **GitHub y Vercel:** control de versiones y despliegue automático desde la rama `main`.
 
-El sitio cuenta con filtros por tipo de proyecto, galerías de imágenes, videos, casos de estudio y acceso a mi currículum. Su arquitectura es estática, por lo que no requiere una base de datos ni un servidor propio.
+El sitio cuenta con versiones en español e inglés, filtros por tipo de proyecto, galerías de imágenes, videos, casos de estudio con diagramas de arquitectura y acceso a mi currículum en español. Su arquitectura es estática, por lo que no requiere una base de datos ni un servidor propio.
 
 ## Ejecutar el proyecto localmente
 
@@ -50,22 +50,24 @@ El sitio estará disponible en [http://localhost:3000](http://localhost:3000).
 ## Verificación y compilación
 
 ```bash
-npm run typecheck
-npm run build
+npm run check
 ```
 
-La primera instrucción comprueba el tipado de TypeScript y la segunda genera la versión de producción en `out/`.
+Este comando verifica el tipado de TypeScript, genera la versión de producción en `out/` y ejecuta las pruebas de las páginas exportadas, los recursos y los enlaces internos.
 
 ## Estructura del proyecto
 
 | Ruta | Contenido |
 | --- | --- |
-| `app/page.tsx` | Página principal del portafolio |
-| `app/projects.ts` | Información, tecnologías y recursos de cada proyecto |
+| `app/home.tsx` | Página principal compartida por ambos idiomas |
+| `app/en/` | Rutas de la versión en inglés |
+| `app/projects.ts` y `app/projects-en.ts` | Información y traducciones de los proyectos |
+| `app/architecture.tsx` | Diagramas funcionales de los proyectos técnicos |
 | `app/proyectos/[slug]/page.tsx` | Páginas de los casos de estudio |
 | `app/ui.tsx` | Componentes de navegación, tema visual, filtros y galerías |
 | `app/globals.css` | Estilos, identidad visual y diseño responsive |
 | `public/` | CV, imágenes, videos y tipografías |
+| `tests/` | Comprobaciones de la versión compilada |
 
 ## Créditos y consideraciones
 
@@ -82,3 +84,4 @@ Estoy abierta a nuevas oportunidades laborales y proyectos en los que pueda apor
 - [LinkedIn](https://www.linkedin.com/in/paulina-zuniga/)
 - [Mi portafolio](https://paulina-zuniga.vercel.app/)
 - [Descargar mi CV](https://paulina-zuniga.vercel.app/recursos/Paulina_Zuniga_CV.pdf)
+

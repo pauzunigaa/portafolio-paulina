@@ -1,13 +1,4 @@
-import { projects } from "../../projects";
-import { Header, Dock, ProjectMedia } from "../../ui";
-import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import type { Metadata } from "next";
-export function generateStaticParams(){return projects.map(p=>({slug:p.slug}))}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const p=projects.find(x=>x.slug===slug);return {title:p?.title??"Proyecto",description:p?.summary??""}}
-export default async function CasePage({params}:{params:Promise<{slug:string}>}){
- const {slug}=await params;const p=projects.find(x=>x.slug===slug);if(!p)notFound();
- const index=projects.indexOf(p);const next=projects[(index+1)%projects.length];
- return <><Header/><main className="wrap case-page"><Link href="/#proyectos" className="back-link"><ChevronLeft size={19}/> Todos los proyectos</Link><div className="case-head"><div><span className="eyebrow">{p.category.toUpperCase()}{p.year?" · "+p.year:""}</span><h1>{p.title}<span className="dot-text">.</span></h1><p className="case-subtitle">{p.subtitle}</p></div><div className="case-role"><span>MI ROL</span><strong>{p.role}</strong><small>{p.type}</small></div></div>{p.cover&&<figure className="case-cover-figure"><div className={"case-cover "+(p.coverStyle??"")}><img src={p.cover} alt={p.coverAlt}/></div>{p.coverCaption&&<figcaption className="media-caption">{p.coverCaption}</figcaption>}</figure>}<div className="case-content"><div className="case-main"><div className="case-overview"><section><h2>El desafío</h2><p>{p.challenge}</p></section><section><h2>La solución</h2><p>{p.solution}</p></section></div><section className="case-section"><h2>Mi participación</h2><ul className="contributions">{p.contributions.map(c=><li key={c}>{c}</li>)}</ul></section><ProjectMedia p={p}/>{p.note&&<p className="case-note">{p.note}</p>}</div><aside className="case-aside"><h3>Stack y herramientas</h3><div className="chips">{p.stack.map(t=><span key={t}>{t}</span>)}</div>{p.links.length>0&&<><h3>Enlaces</h3>{p.links.map(l=><a href={l.href} key={l.href} target="_blank" rel="noreferrer" className="case-link">{l.label}<ExternalLink size={17}/></a>)}</>}</aside></div><Link href={"/proyectos/"+next.slug+"/"} className="next-project"><div><span className="eyebrow">SIGUIENTE PROYECTO</span><h2>{next.title}</h2></div><ChevronRight size={30}/></Link></main><footer className="wrap footer"><span>© 2026 Paulina Zúñiga</span><span>Diseño & desarrollo web</span></footer><Dock home={false}/></>
-}
+import { CaseContent, caseParams, caseMetadata } from "../../case";
+export const generateStaticParams=caseParams;
+export function generateMetadata({params}:{params:Promise<{slug:string}>}){return caseMetadata(params,"es")}
+export default function CasePage({params}:{params:Promise<{slug:string}>}){return <CaseContent params={params}/> }
