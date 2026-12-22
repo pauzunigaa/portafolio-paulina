@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { House, UserRound, BriefcaseBusiness, FolderOpen, CodeXml, Mail, Sun, Moon, Github, Download, Linkedin, Palette, ArrowUpRight, ChevronRight, ExternalLink, PanelsTopLeft, Search, PenTool, CheckCircle2, RefreshCcw, Database, Wrench, Monitor, GraduationCap, MapPin, CircleCheck, Menu, X } from "lucide-react";
 import { projects, type Project } from "./projects";
 import { englishProject } from "./projects-en";
+import { filters, matchesFilter, type ProjectFilter } from "./project-filter";
 import { choose, homePath, casePath, type Locale } from "./i18n";
 const nav=[
  {id:"inicio",label:"Inicio",icon:House},{id:"perfil",label:"Perfil",icon:UserRound},{id:"proyectos",label:"Proyectos",icon:FolderOpen},{id:"experiencia",label:"Experiencia",icon:BriefcaseBusiness},{id:"stack",label:"Stack",icon:CodeXml},{id:"contacto",label:"Contacto",icon:Mail}
@@ -34,12 +35,12 @@ export function Dock({home=true,locale="es"}:{home?:boolean;locale?:Locale}){
  },[home]);
  return <nav aria-label={choose(locale,"Navegación principal","Main navigation")} className="dock">{nav.map(({id,label,icon:Icon},i)=><Link href={home?"#"+id:homePath(locale)+"#"+id} key={id} aria-current={home&&active===id?"location":undefined} onClick={()=>setActive(id)} className={home&&active===id?"dock-item active":"dock-item"}><Icon size={21} strokeWidth={1.8}/><span>{locale==="en"?["Home","About","Projects","Experience","Stack","Contact"][i]:label}</span></Link>)}</nav>
 }
-const filters=["Todos","Desarrollo web","Diseño gráfico","UX/UI"];
+
 export function ProjectGallery({locale="es"}:{locale?:Locale}){
  const t=(es:string,en:string)=>choose(locale,es,en);
- const [filter,setFilter]=useState("Todos");
+ const [filter,setFilter]=useState<ProjectFilter>("Todos");
  useEffect(()=>{if(new URLSearchParams(window.location.search).get("categoria")==="desarrollo")setFilter("Desarrollo web")},[]);
- const selected=projects.filter(p=>filter==="Todos"||(filter==="Desarrollo web"&&p.category.includes("Desarrollo"))||(filter==="Diseño gráfico"&&p.category==="Diseño gráfico")||(filter==="UX/UI"&&(p.category==="Diseño y UX/UI"||p.category==="Diseño y desarrollo")));
+ const selected=projects.filter(p=>matchesFilter(p,filter));
  return <section id="proyectos" className="section wrap"><div className="section-heading"><div><span className="eyebrow">{t("PORTAFOLIO","PORTFOLIO")}</span><h2>{t("Trabajo seleccionado","Selected work")}<span className="dot-text">.</span></h2></div><p>{t("Una selección de proyectos que conectan tecnología, experiencia de usuario y comunicación visual.","A selection of projects connecting technology, user experience and visual communication.")}</p></div>
  <div className="filter-bar" aria-label={t("Filtrar proyectos","Filter projects")}>{filters.map((f,i)=><button key={f} aria-pressed={filter===f} className={filter===f?"filter selected":"filter"} onClick={()=>setFilter(f)}>{locale==="en"?["All","Web development","Graphic design","UX/UI"][i]:f}</button>)}</div>
  <div className="projects-grid">{selected.map(p=><ProjectCard key={p.slug} p={locale==="en"?englishProject(p):p} locale={locale}/>)}</div></section>
