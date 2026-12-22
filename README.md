@@ -1,25 +1,51 @@
 # Paulina Zúñiga · Diseño & Desarrollo
 
-Portafolio profesional de Paulina Zúñiga, Analista Programador titulada y Diseñadora Gráfica con más de ocho años de experiencia en diseño. Una selección de proyectos web y gráficos, con casos de estudio, tecnologías y contribuciones.
+Soy Analista Programador titulada en Duoc UC y Diseñadora Gráfica, con 8 años de experiencia laboral en diseño gráfico y un diplomado en Aplicaciones de Diseño y Desarrollo Web.
 
-**[Ver portafolio en línea](https://paulina-zuniga.vercel.app/)** · [LinkedIn](https://www.linkedin.com/in/paulina-zuniga/) · [GitHub](https://github.com/pauzunigaa)
+En este portafolio reúno trabajos de mi trayectoria profesional en diseño y proyectos de desarrollo web en los que he participado. Mi objetivo es combinar ambas áreas para crear soluciones digitales funcionales, con una identidad visual coherente y una buena experiencia de usuario.
 
-![Vista previa del portafolio](public/recursos/portada-portafolio.jpg)
+**[Ver mi portafolio](https://paulina-zuniga.vercel.app/)** · [LinkedIn](https://www.linkedin.com/in/paulina-zuniga/) · [GitHub](https://github.com/pauzunigaa)
 
-## Stack
+![Vista previa de mi portafolio](public/recursos/portada-portafolio.jpg)
 
-- Next.js (App Router), React y TypeScript.
-- CSS responsive, temas claro y oscuro, navegación y galerías.
-- Exportación estática: sin servidor, base de datos ni variables de entorno necesarias.
+## Mis proyectos
 
-## Desarrollo local
+### Desarrollo web y UX/UI
+
+- **[WALO](https://paulina-zuniga.vercel.app/proyectos/walo/):** proyecto de título colaborativo. Participé en el desarrollo Full Stack de una plataforma de comercio electrónico para microemprendedores, principalmente en la gestión de productos, imágenes y planes de suscripción.
+- **[Ingelinf](https://paulina-zuniga.vercel.app/proyectos/ingelinf/):** diseño y desarrollo frontend de una web corporativa de seguridad y automatización.
+- **[Bosque Antiguo](https://paulina-zuniga.vercel.app/proyectos/bosque-antiguo/):** tienda online desarrollada en equipo con una arquitectura de microservicios. Mi participación se centró en el servicio de productos.
+- **[AquaBus](https://paulina-zuniga.vercel.app/proyectos/aquabus/):** propuesta de transporte acuático sostenible, con foco en el diseño UX/UI, prototipado y gestión del proyecto.
+
+### Diseño gráfico
+
+- **[Urbano × Coca-Cola](https://paulina-zuniga.vercel.app/proyectos/urbano-coca-cola/):** gráfica comercial y adaptación de marca para un punto de venta en Concón.
+- **[Savory · Papudo](https://paulina-zuniga.vercel.app/proyectos/savory-papudo/):** aplicación gráfica de marca en una torre de salvavidas.
+- **[El Señor de los Completos](https://paulina-zuniga.vercel.app/proyectos/senor-de-los-completos/):** redibujo de logotipo y diseño de señalética comercial.
+- **[Skyway](https://paulina-zuniga.vercel.app/proyectos/skyway/):** diseño de señalética corporativa y montaje de fachada.
+
+## Tecnologías del portafolio
+
+- **Next.js y React:** estructura del sitio, componentes y páginas de proyectos.
+- **TypeScript:** tipado y organización del código.
+- **CSS:** diseño responsive, identidad visual y modos claro y oscuro.
+- **Lucide React:** iconografía de la interfaz.
+- **GitHub y Vercel:** control de versiones y despliegue automático desde la rama `main`.
+
+El sitio cuenta con filtros por tipo de proyecto, galerías de imágenes, videos, casos de estudio y acceso a mi currículum. Su arquitectura es estática, por lo que no requiere una base de datos ni un servidor propio.
+
+## Ejecutar el proyecto localmente
+
+Para revisar el código o ejecutar el portafolio en un entorno local:
 
 ```bash
+git clone https://github.com/pauzunigaa/portafolio-paulina.git
+cd portafolio-paulina
 npm ci
 npm run dev
 ```
 
-Abre http://localhost:3000.
+El sitio estará disponible en [http://localhost:3000](http://localhost:3000).
 
 ## Verificación y compilación
 
@@ -28,21 +54,31 @@ npm run typecheck
 npm run build
 ```
 
-El proyecto genera una exportación estática en `out/`. Para desplegar en Vercel, usa el preset de Next.js y el comando `npm run build`.
+La primera instrucción comprueba el tipado de TypeScript y la segunda genera la versión de producción en `out/`.
 
-## Organización
+## Estructura del proyecto
 
 | Ruta | Contenido |
 | --- | --- |
-| `app/page.tsx` | Página principal |
-| `app/projects.ts` | Proyectos, contribuciones, tecnologías y recursos |
-| `app/proyectos/[slug]/page.tsx` | Casos de estudio |
-| `app/ui.tsx` | Navegación, tema, filtros y galería |
-| `app/globals.css` | Identidad visual y diseño responsive |
-| `public/` | CV, imágenes, vídeos y fuentes |
+| `app/page.tsx` | Página principal del portafolio |
+| `app/projects.ts` | Información, tecnologías y recursos de cada proyecto |
+| `app/proyectos/[slug]/page.tsx` | Páginas de los casos de estudio |
+| `app/ui.tsx` | Componentes de navegación, tema visual, filtros y galerías |
+| `app/globals.css` | Estilos, identidad visual y diseño responsive |
+| `public/` | CV, imágenes, videos y tipografías |
 
-## Créditos y recursos
+## Créditos y consideraciones
 
-Los trabajos gráficos, marcas y materiales de clientes se muestran como ejemplos del trabajo profesional realizado; no se otorga licencia para su reutilización. Los proyectos colaborativos identifican las contribuciones de Paulina. Las fuentes incluyen sus licencias OFL en `public/fonts/`.
+Los trabajos gráficos y digitales de este portafolio forman parte de mi trayectoria profesional y académica.
 
-El repositorio no contiene claves, archivos de entorno ni dependencias instaladas.
+En los proyectos colaborativos, detallo mi participación y mis principales contribuciones, reconociendo el trabajo de cada equipo.
+
+Las marcas y piezas gráficas pertenecientes a clientes se presentan únicamente con fines de portafolio profesional. Las tipografías utilizadas cuentan con sus respectivas licencias OFL, disponibles en `public/fonts/`.
+
+## Contacto
+
+Estoy abierta a nuevas oportunidades laborales y proyectos en los que pueda aportar desde el desarrollo de software y el diseño.
+
+- [LinkedIn](https://www.linkedin.com/in/paulina-zuniga/)
+- [Mi portafolio](https://paulina-zuniga.vercel.app/)
+- [Descargar mi CV](https://paulina-zuniga.vercel.app/recursos/Paulina_Zuniga_CV.pdf)
